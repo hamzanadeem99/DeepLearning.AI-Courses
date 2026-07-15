@@ -1,0 +1,67 @@
+ChatGPT Prompt Engineering for Developers:
+
+Two Types of LLMS
+1. Base LLM
+2. Instruction Tuned LLM
+
+Base LLM:
+Predicts next word, based on text training data.
+
+Instruction Tuned LLM:
+Tries to find instructions
+Fine-tuned on instructions and good attempts at following those instructions.
+RLHF: Reinforcement Learning with Human Feedback
+Helpful, Honest, Harmless
+
+Two Rules of Prompting:
+Principle 1: Write clear and specific instructions
+Principle 2: Give the model time to think
+
+Principle 1:
+Tatic 1: Use Delimiters
+Triple Quotes:"""
+Triple backticks:```,
+Triple dashes: ---,
+Angle brackets <>,
+XML tags: <tag> </tag>
+
+Tatic 2: Ask for structured output (HTML, JSON)
+
+Tactic 3: Check whether conditions are satisfied, Check assumptions required to do the task.
+
+Tactic 4: Few Shot Prompting
+Give successful examples of completing tasks
+Then ask model to perform the task
+
+Principle 2:
+
+Tactic 1:
+Specify the steps required to complete the task
+
+Tactic 2:
+Instruct the model to work out its own solution before rushing to a conclusion
+
+Model Limitations:
+Hallucination
+Makes statements that sound plausible but are not true
+
+Reducing Hallucinations:
+First find relevant information
+
+ITERATIVE PROMPT DEVELOPMENT:
+Idea
+Implementation (code/data)
+Experimental result
+Error Analysis
+
+Prompt Guidelines:
+Be Clear and Specific
+Analyze why result does not give desired output
+Refine the idea and the prompt
+Repeat
+
+Iterative Process:
+Try something
+Analyze where the result does not give what you want
+Clarify instructions, give more time to think
+Refine prompts with a batch of examples
