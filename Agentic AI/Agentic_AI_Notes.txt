@@ -1,1 +1,303 @@
+Agentic AI - DeepLearning.AI
 
+MODULE 1: INTRODUCTION TO AGENTIC WORKFLOWS
+
+Agentic AI:
+- Revise
+- Thinking / Research
+- An agentic AI workflow is a process where an 
+LLM-based app executes multiple steps to complete
+a task.
+
+Degree of Autonomy:
+- Less autonomous
+Write an essay about black holes -> LLM ->
+Web Search -> Web Fetch -> LLM (Write essay) -> Final document
+- More autonomous
+Write an essay about black holes -> LLM (Search Web, Tools -> Web Search, News, arXiv) 
+-> Web Search -> LLM (Fetch 5 best sources, Tools -> Web fetch, Pdf to text) 
+-> Web fetch -> LLM (Write essay draft)
+-> LLM (Reflect and improve draft) -> Final doc
+- Less Autonomous 
+{All Steps Predetermined,
+All tools use hard coded,
+Autonomy is in text,
+Generation}
+- Highly Autonomus 
+{Agent makes many decisions autonomously,
+Can create new tools on the fly}
+- Semi Autonomous 
+{Agent can make some decisions, choose tools
+All tools predefined}
+
+Benefits of Agentic AI:
+- Parallelization for speed
+- Modular: can add or update tools, swap out models
+- Much better performance
+- Faster than humans because of parallelization
+
+Agentic AI Applications:
+- Invoice Processing Workflow
+4 required fields: Biller, Biller address, Amount due, Due date
+Steps: Identify the required fields, Record in database
+Pdf to Text -> LLM (Tools update database)
+-> Update database -> Record created!
+
+Agentic AI Applications:
+- Responding to customer email steps
+Steps:
+1. Extract key information
+2. Find relevant customer records
+3. Draft response for human review
+Doc -> LLM (Verify Order Details, {Tools -> Orders database query}) -> Orders database query 
+-> LLM (Draft response, Request review, {Tools -> Request Review}) -> User/Human
+
+- More Challenging: Customer service agent
+>>> Do you have black jeans or blue jeans ?
+- Check inventory for black jeans
+- Check inventory for blue jeans
+- Respond to customer
+
+>>> I'd like to return the beach towel I bought
+- Verify customer purchase
+- Check return policies 
+- If allowed = "yes", then:
+  a. Issue return packing slip
+  b. Set database record to "return pending"
+
+- Difficult: Visual Computer Use
+>>> Easier:
+- Clear step-by-step process
+- Standard procedures to follow
+- Text assets only
+
+>>> Harder:
+- Steps not known ahead of time
+- Plan / Solve as you go
+- Multimodal (Sound, Vision)
+
+Task Decomposition: Identify the steps in a workflow
+- Write an essayon topic X
+1. Write an essay outline on topic X
+2. Search Web
+3. Write a first draft
+4. Consider what parts need revision
+5. Revise your draft
+{LLM -> Doc (Surface Level, Covers obvious facts only), LLM, LLM + Web Search, LLM, LLM -> Final doc}
+
+Recap: Breaking down easy writing into steps:
+DIRECT GENERATION:
+1. Write an essay on topic X
+{Not good enough}
+
+3-STEP WORKFLOW:
+1. Write an essay on topic X
+2. Search Web
+3. Write the essay
+
+5-STEP WORKFLOW:
+1. Write an essay on topic X
+2. Search Web
+3. Write the first draft
+4. Consider what parts need revision
+5. Revise your draft
+
+Example: Responding to customer email
+1. Extract key information
+2. Find relevant customer records
+3. Write and send response
+{LLM, LLM + Orders database query, LLM + send email}
+
+Example: Extracting Information from Invoice
+1. Find required information
+2. Create a new database entry and save
+{LLM, LLM + database}
+
+What building blocks do you have ?
+BUILDING BLOCKS | EXAMPLES | USE CASES
+Models | LLMs, Other AI Models | Text generation, Tool Use, Information Extraction
+Tools | API | Web Search, Get real-time data, send email, check calendar...
+Tools | Information retrieval | Databases, RAG
+Tools | Code execution | Basic calculator, Data analysis
+
+Evaluating Agentic AI (Evals):
+- Look for low-quality outputs
+- Add an evaluation to track the error
+- Using LLM as a judge
+- Can evaluate using code (objective evals), or LLM-as-judge (subjective evals)
+- Two types of evals: End-to-end and component-level
+- Examine traces to perform error analysis
+
+Agentic Design Patterns:
+1. Reflection
+2. Tool use
+3. Planning
+4. Multi-agent Collaboration
+
+Tool Use:
+- Analysis {Code Execution, Wolfram Alpha, Bearly Code Interpreter}
+- Information Gathering {Web search, Wikipedia, Database Access}
+- Productivity {Email, Calendar, Messaging}
+- Images {Image Generation, Image Captioning, OCR}
+
+MODULE 2: REFLECTION DESIGN PATTERN
+
+Reflection to improve output for a task
+
+Direct Generation:
+- Zero-shot (no examples)
+- One-shot (single exmaple)
+- Two-shot (two examples)
+- Few-shot (multiple examples)
+
+- To write better prompts, you have to read the prompts of other peoples as well.
+
+Chart Generation Workflow:
+Some reasoning model work better for the reflection.
+
+Evaluating the impact of performance:
+- Create datasets of prompts and answers
+- What about subjective tasks ?
+- Using LLM as a judge 
+- Grading with a rubric gives more consistent results
+
+- Objective Evals
+ . Code-based evals are easier
+ . Build a dataset of grounded truth examples 
+
+- Subjective Evals
+ . Use LLM as a judge 
+ . Rubric-based grading is better
+
+Using external feedback:
+- ROI on prompt engineering
+
+Module 3 - Tool Use
+
+What are tools?
+Simple Tool Execution, Requesting a Call {get_current_time}
+LLMs can choose tools when appropriate
+Design tools for your application {Web search, Query database etc.}
+
+Creating a Tool:
+- Your code as a tool
+{Tools are just code that the LLM can request to be executed}
+Prompting an LLM to use tools
+
+Tool Syntax:
+- Defining tools syntax
+
+Code Execution:
+- Simple Calculator
+- Alternating Approach: Writing Code
+Secure Code Exceution 
+- Running outside of a sandbox can be risky
+- Sandboxes can help protect againts catastrophic errors
+  {Docker, E2B} Sandbox Enviornments
+
+MCP (Model Context Protocol)
+
+Module 4: Practical Tips for Agentic AI
+
+Evals:
+- Checking out the output and the accuracy, track the progress
+- Example: Invoice Processing Workflow {Mixed Up Dates Issues}
+- Create an eval to measure data extraction
+- Driving your development process with evals
+- Example: Marketing Copy Assistant
+- Create an eval to measure the text length
+- Example: Research Agent
+- Create an eval to meausre performance
+- Two "axes" of evaluation {Evaluate with code (Objective), LLM-as-judge (Subjective)} 
+- Tips for Designing end-to-end evals
+  {1. Quick and dirty is ok to start!
+   2. As you find places where your evals fail to capture human judgement as to what system is better,
+      use that as an opportunity to improve the metric.
+   3. Look for places where performance is worse than humans}
+
+Error Analysis and Prioritizing Next Steps:
+- Example: Research Agent
+  Possible Causes {
+  1. Bad search terms?
+  2. Low quality search results?
+  3. Poor selection of sources?
+  4. Bad reasoning over texts?}
+  Examine traces to better understand each step in the workflow
+- Looking at traces
+- Counting up the errors
+- Tips for error analysis
+  {1. Develop a habit of looking at traces
+   2. Carry out error analysis to figure out what component performed poorly, leading to a poor final output.
+   3. Use error analysis output to decide where to focus efforts}
+
+More Error Analysis Examples:
+- Example: Invoice Processing Workflow
+- To carry out error analysis, focus on example where performance is subpar
+- Counting up the errors
+
+Component Level Evals:
+- Evaluate web search tool only {Create a list of gold standards web resources}
+- Write code that calculates how many results correspond to gold standard websites e.g. F1-score
+- Track as you vary hyperparameters: e.g., search engine, number of results, dates
+
+Benefits of Component Levek Evaluations:
+- Can provide clearer signal for specific errors
+  {Avoid the noise in end-to-end system}
+- More efficient for focused team to optimize
+  {Work on smaller, more targeted problems faster}
+
+How to address problems you identify
+- Improving non-LLM component performance {Tune hyperparameters of component, Replace the component}
+- Improving LLM component performance {Improve your prompts, Try a new model, Split up the step, Fine-tune a model}
+
+Developing Intuition for Model Intelligence:
+- Play with models often 
+  {1. Having a personal set of evals might be helpful
+   2. Read other people's prompts for ideas of how to best use model}
+- Use different models in your agentic workflows
+  {1. Which model work for which types of tasks?
+   2. aisuite makes it easy to quickly swap out models}
+
+Latency, Cost Optimization:
+- Focus on high quality output first
+
+Costing your workflow:
+- LLM Steps (pay per token)
+- Any API-Calling tools (pay per API call)
+- Compute Steps (based on server capacity/cost)
+
+Development Process Summary:
+- Build
+  {1. Build end-to-end system
+   2. Improve individual component}
+- Analyze
+  {1. Examine output; traces
+   2. Build evals; compute metrics
+   3. Error Analysis
+   4. Component-level evals}
+
+Module 5 - Patterns for Highly Autonomous Workflows
+
+Planning Workflows:
+- Planning Example: Customer Service Agent
+
+Creating and Executing LLM Plans:
+- Formatting plan as JSON
+
+Planning with code execution:
+- The challenge of planning with tools
+
+Multi-agentic Workflows:
+- Some tasks require more than 1 person!
+  {- Create marketing assests
+   (Research, Graphic Designer, Writer)
+   - Writing a research article
+   (Researcher, Statistician, Lead Writer, Editor)
+   - Preparing a legal case
+   (Associate, Paralegal, Investigator)}
+
+Communication patterns for multi-agent systems:
+- Linear
+- Hierarchical
+- Deeper Hierarchy
+- All-to-all
